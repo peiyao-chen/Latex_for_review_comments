@@ -35,6 +35,9 @@
 **2025年8月11号**
 - 实现审稿人的编号跳跃，详细见：[https://github.com/NeuroDong/Latex_for_review_comments/issues/10](https://github.com/NeuroDong/Latex_for_review_comments/issues/10)
 
+**2026年4月20号**
+- 去掉多余的页眉，详细见: [https://github.com/NeuroDong/Latex_for_review_comments/issues/13](https://github.com/NeuroDong/Latex_for_review_comments/issues/13)
+
 # 模板展示
 请点击[这里](https://github.com/NeuroDong/Latex_for_review_comments/blob/main/review_response.pdf)
 

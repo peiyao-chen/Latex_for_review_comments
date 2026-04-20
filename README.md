@@ -35,6 +35,9 @@ A modification on [Journal-Response-Letter-Template-Latex](https://github.com/sh
 **August 11,2025**:
 - Skip the number of reviewers, see: [https://github.com/NeuroDong/Latex_for_review_comments/issues/10](https://github.com/NeuroDong/Latex_for_review_comments/issues/10)
 
+**April 20, 2026**:
+- Removed redundant page headers, see details: [https://github.com/NeuroDong/Latex_for_review_comments/issues/13](https://github.com/NeuroDong/Latex_for_review_comments/issues/13)
+
 # Template Display
 Please click [here](https://github.com/NeuroDong/Latex_for_review_comments/blob/main/review_response.pdf)
 
