@@ -1,11 +1,12 @@
 \documentclass[12pt,american]{article}
-\usepackage[T1]{fontenc}
-\usepackage{fourier}
+% Compile with XeLaTeX or LuaLaTeX; reviewresponse loads XITS + Unicode Math.
 \usepackage[hidelinks]{hyperref}
 \usepackage{babel}
 \usepackage[babel]{microtype}
 \usepackage[babel]{csquotes}
-\usepackage[journal={IEEE Transactions on Neural Networks and Learning Systems},
+% Box themes: green (default), red, blue, purple, gray.
+\usepackage[theme=green,
+            journal={IEEE Transactions on Neural Networks and Learning Systems},
 			manuscript={TNNLS-2024-S-XXXX},
 			editor={Dr. Song}]{reviewresponse}
 			
@@ -19,7 +20,6 @@
 \setlist[detail, 1]{label=\textbullet,leftmargin=21pt,nosep}
 \usepackage[backend=biber,style=ieee,dashed=false,url=false,isbn=false,defernumbers=false,refsection=section]{biblatex}
 
-\usepackage{amsmath,amsfonts}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{multirow}
@@ -29,7 +29,7 @@
 \usepackage{makecell}
 \usepackage{threeparttable}
 \usepackage{extarrows}
-\usepackage{bm}
+% Unicode Math: use \symbf{...} for bold mathematical symbols.
 
 \usepackage{multicol}
 \usepackage{csquotes}
@@ -40,6 +40,9 @@
 
 \usepackage{lipsum}
 \usepackage{listings}
+\lstset{basicstyle=\ttfamily\fontsize{11}{13.2}\selectfont,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,
+  breaklines=true,xleftmargin=0pt,framexleftmargin=0pt,tabsize=4}
 
 
 \usepackage{xcolor}
@@ -57,6 +60,8 @@
 
 \usepackage{algorithm}
 \usepackage{algorithmic}
+\AddToHook{env/algorithmic/begin}{\ttfamily\fontsize{11}{13.2}\selectfont}
+\renewcommand{\algorithmicindent}{1em}
 
 \usepackage{tikz}
 \def\checkm{\tikz\draw[thick,scale=0.2] (0,0.4) -- (0.4,0) -- (1,1);}
@@ -75,39 +80,32 @@
 
 \hypersetup{
 	colorlinks=true,
-	linkcolor=blue,   % 设置链接为蓝色
-	citecolor=blue,
-	urlcolor=blue,
+	linkcolor=responseblue,
+	citecolor=responseblue,
+	urlcolor=responseblue,
 }
 
 %\bibliography{literature.bib}
 \addbibresource{literature.bib}
 
-\definecolor{lightblue}{RGB}{60, 39, 139}
 
 
 \title{Yor Title}
 
-% If you do not need author information (double-blind review), please modify the \renewcommand*{\maketitle} function in reviewresponse.sty
+% Author details are stored but omitted from the compact letter heading.
 \author{FirstAuthors (Institution1; FirstAuthors@126.com)\\
 		SecondAuthors (Institution2; SecondAuthors@126.com)}
 
 
 \begin{document}
-\maketitle
-
-\tableofcontents
-
-% Cover Letter
-%\clearpage
-
-\input{cover_letter.tex}
-\setcounter{page}{0}
 \pagestyle{fancy}
 \fancyhead{} % 清除页眉
 \fancyfoot[R]{\thepage\ / \pageref{LastPage}}
 \fancyfoot[L]{Response Letter for TNNLS-2024-S-XXXX}
 \fancyfoot[C]{\ }
+
+\maketitle
+\input{cover_letter.tex}
 
 
 \input{Reviewers/Meta.tex}

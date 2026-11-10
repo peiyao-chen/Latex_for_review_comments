@@ -1,54 +1,99 @@
-English| [Chinese](https://github.com/NeuroDong/Latex_for_review_comments/blob/main/chinese_doc.md)
+﻿English | [中文](chinese_doc.md)
 
-# ReplyTeX: Latex Template for Review Comments of Papers
-A modification on [Journal-Response-Letter-Template-Latex](https://github.com/shellywhen/Journal-Response-Letter-Template-Latex). The modified contents include but are not limited to the following:
+# ReplyTeX: A Simplified Response Letter Template
 
-**January 12, 2025**:
+This is a simplified fork of [NeuroDong/Latex_for_review_comments](https://github.com/NeuroDong/Latex_for_review_comments), which builds on [Journal-Response-Letter-Template-Latex](https://github.com/shellywhen/Journal-Response-Letter-Template-Latex). Thanks to the upstream authors for the original template and its subsequent improvements.
 
-- Add color to the font of the response content block to more clearly distinguish between reviewer comments and author responses.
+This fork keeps the comment boxes, response environments, manuscript-change excerpts, and per-reviewer references, while simplifying the letter layout.
 
-- Add a Summary Comment for each reviewer, and the Summary Comment is not numbered.
+## Changes in this fork
 
-- All comments belonging each reviewer share one Reference.
+- Put the letter heading, manuscript number, paper title, and opening letter on the same page; remove the separate title page and table of contents.
+- Align manuscript metadata in a borderless two-column table, including continuation lines of long titles.
+- Use `#2050D0` for the opening letter, author responses, and links; keep `Response:` flush left.
+- Style response headings at 14 pt with bold small capitals and an underline, while allowing arbitrary heading text.
+- Use XITS for body text and XITS Unicode Math for mathematics. XITS has no monospaced family, so code uses Latin Modern Mono.
+- Use 11 pt IEEE-like captions inside `changes`: left-aligned figure captions and centered table captions in small capitals.
+- Allow arbitrary manuscript figure/table numbers without changing automatic counters, with support for cross-references.
+- Set listings and algorithmic pseudocode to 11 pt monospaced text; remove the example listing's unnecessary leading indentation and use a compact algorithmic indent.
 
-**March 29, 2025**:
+## Files
 
-- Solved the bug that "REFERENCE" would appear in the header, see details: [https://github.com/NeuroDong/Latex_for_review_comments/issues/1](https://github.com/NeuroDong/Latex_for_review_comments/issues/1)
+- `reviewresponse.sty`: fonts, colors, letter heading, response headings, comment/response environments, and manuscript-change captions.
+- `review_response.tex`: main document, page layout, bibliography setup, and code/pseudocode settings.
+- `cover_letter.tex`: opening letter.
+- `Reviewers/`: editor and reviewer comments and responses.
+- [Compiled preview](output/pdf/review_response.pdf).
 
-- Allows users to add and close author information for single-blind and double-blind review respectively.
+## Compile
 
-**April 16, 2025**:
+Use **XeLaTeX or LuaLaTeX**, with XITS and Latin Modern Mono installed. TeX Live includes these fonts. Run LaTeX, Biber, then LaTeX twice, for example:
 
-- Solved the bug that the font color of the Change box is inconsistent when it crosses pages, see details: [https://github.com/NeuroDong/Latex_for_review_comments/issues/3](https://github.com/NeuroDong/Latex_for_review_comments/issues/3)
+```sh
+xelatex review_response.tex
+biber review_response
+xelatex review_response.tex
+xelatex review_response.tex
+```
 
-- An example of inserting a picture in the Change box is provided, see: [https://github.com/NeuroDong/Latex_for_review_comments/issues/2](https://github.com/NeuroDong/Latex_for_review_comments/issues/2)
+The style loads `fontspec` and `unicode-math`. Remove legacy `fourier`, `fontenc`, and `bm` imports when adapting an older document; use `\symbf{...}` for bold mathematical symbols.
 
-**May 17, 2025**:
-- Add pseudocode in the Change box, see: [https://github.com/NeuroDong/Latex_for_review_comments/issues/6](https://github.com/NeuroDong/Latex_for_review_comments/issues/6)
+## Customize the letter and headings
 
-**July 3, 2025**:
-- Added table to template, see: [https://github.com/NeuroDong/Latex_for_review_comments/issues/8](https://github.com/NeuroDong/Latex_for_review_comments/issues/8)
+Set the paper number with the `manuscript` package option and the paper title with `\title{...}`. Author details are stored by `\author` but omitted from the compact heading.
 
-**July 20, 2025**:
-- Added table in change, see: [https://github.com/NeuroDong/Latex_for_review_comments/issues/9](https://github.com/NeuroDong/Latex_for_review_comments/issues/9)
+The heading command applies formatting to any text:
 
-**August 11,2025**:
-- Skip the number of reviewers, see: [https://github.com/NeuroDong/Latex_for_review_comments/issues/10](https://github.com/NeuroDong/Latex_for_review_comments/issues/10)
+```latex
+\responseheading{Response to Associate Editor and Track Editor}
+```
 
-**April 20, 2026**:
-- Removed redundant page headers, see details: [https://github.com/NeuroDong/Latex_for_review_comments/issues/13](https://github.com/NeuroDong/Latex_for_review_comments/issues/13)
+Existing shortcuts remain available:
 
-# Template Display
-Please click [here](https://github.com/NeuroDong/Latex_for_review_comments/blob/main/review_response.pdf)
+```latex
+\editor
+\AssociateEditor
+\AssociateEditor[Response to Associate Editor and Track Editor]
+\reviewer
+```
 
-# How to Use
-Note that this source code needs to be compiled multiple times according to the steps below, where Biber compile is for compiling references.
+`\AssociateEditor` also resets its comment counter; `\reviewer` advances the reviewer counter and resets that reviewer's comment counter. `\responseheading` only creates a styled section. Keep the wording of comment box titles consistent with any custom editor roles, using the existing box options if needed:
 
-Step1: Compile
+```latex
+\begin{revcommentToAssociateAuthor}[title={Comment 1 of Associate Editor and Track Editor}]
+Comment text.
+\end{revcommentToAssociateAuthor}
+```
 
-Step2: Biber compile
+## Quote manuscript changes
 
-Step3: Compile
+Use `changes` for excerpts from the revised manuscript. Ordinary `\caption` and `\captionof` keep automatic numbering, with Roman table numbers inside `changes`. To reproduce a manuscript number independently of those counters:
 
-# Continuous Update
-This repository will be updated continuously for a long time. Welcome to use this repository, raise issues, and push requests to help optimize this template to help better community members' papers get accepted.
+```latex
+\begin{changes}
+% Place the image here, followed by its caption.
+\changefigurecaption{7}{Figure caption.}\label{fig:quoted}
+
+% Place the table caption above the table.
+\changetablecaption{IV}{Table caption.}\label{tab:quoted}
+% Place the tabular environment here.
+\end{changes}
+
+See Fig.~\ref{fig:quoted} and Table~\ref{tab:quoted}.
+```
+
+Manual numbers may also be strings such as `S2` or `IV-B`. These captions do not advance figure/table counters or create list entries. Both automatic and manual figure/table captions inside `changes` use 11 pt text.
+
+## Code and pseudocode
+
+`review_response.tex` configures `listings` and `algorithmic` to use 11 pt Latin Modern Mono. Start listing lines at the intended code indentation: leading tabs and spaces inside `lstlisting` are preserved. The example uses a left-aligned outer block and four spaces for the loop body. The `algorithmic` nesting indent is `1em`; its keywords retain their usual bold styling.
+
+## Color themes
+
+Choose a box theme in the package options (the default is `green`):
+
+```latex
+\usepackage[theme=blue,manuscript={YOUR-PAPER-ID}]{reviewresponse}
+```
+
+Available themes: `green`, `red`, `blue`, `purple`, and `gray`. Each pairs a dark comment header with a pale manuscript-change border; comment bodies retain their light gray background. Response text stays `#2050D0` in every theme. Figure/table captions in `revresponse` and `revmeta` use the same blue for both the label/number and caption text. Inside `changes`, text and figure/table captions are black. Images retain their original colors.

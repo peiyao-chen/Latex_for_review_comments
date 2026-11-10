@@ -1,54 +1,99 @@
-[英文](https://github.com/NeuroDong/Latex_for_review_comments/blob/main/README.md)| 中文
+﻿[English](README.md) | 中文
 
-# ReplyTeX: 论文审稿意见的latex模板
-此仓库是一个对[Journal-Response-Letter-Template-Latex](https://github.com/shellywhen/Journal-Response-Letter-Template-Latex)的修改版。修改的内容包括但不局限如下：
+# ReplyTeX：简洁版论文审稿回复模板
 
-**2025年1月12号**：
+本项目 fork 自 [NeuroDong/Latex_for_review_comments](https://github.com/NeuroDong/Latex_for_review_comments)，上游项目基于 [Journal-Response-Letter-Template-Latex](https://github.com/shellywhen/Journal-Response-Letter-Template-Latex) 修改。感谢原作者及上游维护者提供的模板与后续改进。
 
-  - 给回复内容块的字体添加了颜色，以更显著区分审稿人的评论和作者的回复。
+本分支保留审稿意见框、作者回复、修改内容摘录及按审稿人组织参考文献等功能，主要简化回复信的结构和排版。
 
-  - 为每个审稿人添加了一个Summary Comment，并且Summary Comment没有编号。
+## 本分支的修改
 
-  - 每个审稿人的所有评论共用一个参考文献。
+- 标题、稿件编号、论文标题和开头致信连续排版，取消独立标题页与目录。
+- 使用两列无边框表格对齐稿件信息，长论文标题的续行与标题内容对齐。
+- 开头致信、作者回复和链接统一使用蓝色 `#2050D0`，`Response:` 顶格排版。
+- 回复章节标题采用 14 磅、加粗、小型大写及下划线样式，标题文字可以自由填写。
+- 正文使用 XITS，数学使用 XITS Unicode Math。XITS 没有等宽字体系列，因此代码使用 Latin Modern Mono。
+- `changes` 内图表注采用 11 磅 IEEE 风格：图注左对齐，表注居中并使用小型大写。
+- 图表编号可以沿用修改稿中的任意编号，不影响自动编号计数器，并支持交叉引用。
+- 代码和 algorithmic 伪代码使用 11 磅等宽字体；移除示例代码多余的整体缩进，缩小伪代码的层级缩进。
 
-**2025年3月29号**：
+## 文件结构
 
-  - 解决了“REFERENCE”会出现在页眉的bug, 详细见：[https://github.com/NeuroDong/Latex_for_review_comments/issues/1](https://github.com/NeuroDong/Latex_for_review_comments/issues/1)
+- `reviewresponse.sty`：字体、颜色、信件标题、回复章节标题、意见与回复环境，以及修改内容的图表注。
+- `review_response.tex`：主文档、页面布局、参考文献及代码和伪代码设置。
+- `cover_letter.tex`：开头致信。
+- `Reviewers/`：编辑和审稿人的意见与回复。
+- [编译预览](output/pdf/review_response.pdf)。
 
-  - 允许用户添加和关闭作者信息，分别用于单盲和双盲审稿
+## 编译方式
 
-**2025年4月16号**：
-  - 解决了Change框跨页时字体颜色不一致的bug, 详细见：[https://github.com/NeuroDong/Latex_for_review_comments/issues/3](https://github.com/NeuroDong/Latex_for_review_comments/issues/3)
+使用 **XeLaTeX 或 LuaLaTeX**，并安装 XITS 与 Latin Modern Mono 字体；TeX Live 已包含这些字体。编译顺序为 LaTeX、Biber、两次 LaTeX，例如：
 
-  - 提供了在Change框中插入图片的示例，详细见：[https://github.com/NeuroDong/Latex_for_review_comments/issues/2](https://github.com/NeuroDong/Latex_for_review_comments/issues/2)
+```sh
+xelatex review_response.tex
+biber review_response
+xelatex review_response.tex
+xelatex review_response.tex
+```
 
-**2025年5月17号**：
+样式文件会加载 `fontspec` 和 `unicode-math`。迁移旧文档时，请移除 `fourier`、`fontenc` 和 `bm` 等旧字体设置；数学粗体使用 `\symbf{...}`。
 
-  - 在Change框中添加伪代码，详细见：[https://github.com/NeuroDong/Latex_for_review_comments/issues/6](https://github.com/NeuroDong/Latex_for_review_comments/issues/6)
+## 稿件信息与自定义标题
 
-**2025年7月3号**
-- 添加表格，详细见：[https://github.com/NeuroDong/Latex_for_review_comments/issues/8](https://github.com/NeuroDong/Latex_for_review_comments/issues/8)
+在宏包的 `manuscript` 参数中填写稿件编号，通过 `\title{...}` 填写论文标题。`\author` 仍可保存作者信息，但简洁版页首不显示作者列表。
 
-**2025年7月20号**
-- 添加表格，详细见：[https://github.com/NeuroDong/Latex_for_review_comments/issues/9](https://github.com/NeuroDong/Latex_for_review_comments/issues/9)
+标题命令只对传入的文字应用统一样式，例如：
 
-**2025年8月11号**
-- 实现审稿人的编号跳跃，详细见：[https://github.com/NeuroDong/Latex_for_review_comments/issues/10](https://github.com/NeuroDong/Latex_for_review_comments/issues/10)
+```latex
+\responseheading{Response to Associate Editor and Track Editor}
+```
 
-**2026年4月20号**
-- 去掉多余的页眉，详细见: [https://github.com/NeuroDong/Latex_for_review_comments/issues/13](https://github.com/NeuroDong/Latex_for_review_comments/issues/13)
+原有快捷命令仍然可用，也可为编辑标题传入完整的自定义文字：
 
-# 模板展示
-请点击[这里](https://github.com/NeuroDong/Latex_for_review_comments/blob/main/review_response.pdf)
+```latex
+\editor
+\AssociateEditor
+\AssociateEditor[Response to Associate Editor and Track Editor]
+\reviewer
+```
 
-# 如何使用
-注意，此源代码需要按照下面的步骤多次编译，其中Biber用于编译参考文献。
+`\AssociateEditor` 还会重置对应的意见计数器；`\reviewer` 会递增审稿人编号，并重置该审稿人的意见编号。`\responseheading` 仅创建带样式的章节标题。修改编辑称谓时，如需同步意见框标题，可使用已有的可选参数：
 
-第一步: 正常编译
+```latex
+\begin{revcommentToAssociateAuthor}[title={Comment 1 of Associate Editor and Track Editor}]
+Comment text.
+\end{revcommentToAssociateAuthor}
+```
 
-第二步: Biber
+## 引用修改稿内容与图表编号
 
-第三步: 正常编译
+使用 `changes` 环境摘录修改稿。普通的 `\caption`、`\captionof` 保留自动编号，环境内的表格采用罗马数字编号。需要直接沿用论文中的编号时，可以写：
 
-# 连续更新
-本仓库会长期更新。欢迎大家使用本仓库，提出问题和推送请求(push requests)来帮助优化此模板，从而更好地帮助社区成员的论文被接受。
+```latex
+\begin{changes}
+% 在这里放置图片，再添加图注。
+\changefigurecaption{7}{Figure caption.}\label{fig:quoted}
+
+% 表注放在表格上方。
+\changetablecaption{IV}{Table caption.}\label{tab:quoted}
+% 在这里放置 tabular 环境。
+\end{changes}
+
+See Fig.~\ref{fig:quoted} and Table~\ref{tab:quoted}.
+```
+
+编号也可以使用 `S2`、`IV-B` 等字符串。这两个命令不会推进图表计数器，也不会生成图表目录条目。`changes` 内的自动编号和手动编号图表注均使用 11 磅字体。
+
+## 代码与伪代码
+
+`review_response.tex` 将 `listings` 和 `algorithmic` 设置为 11 磅 Latin Modern Mono。`lstlisting` 会保留源代码中的前导空格和制表符，因此应按实际代码层级书写缩进。示例中的最外层代码靠左，循环体缩进四个空格。`algorithmic` 的层级缩进设为 `1em`，关键词保留原有的加粗样式。
+
+## 颜色主题
+
+在宏包参数中选择意见框和修改框的配色，默认主题为 `green`：
+
+```latex
+\usepackage[theme=blue,manuscript={YOUR-PAPER-ID}]{reviewresponse}
+```
+
+可选主题为 `green`（绿色）、`red`（红色）、`blue`（蓝色）、`purple`（紫色）和 `gray`（灰色）。各主题使用深色意见框标题与同色系浅色修改框边线，意见框正文保留浅灰底色。所有主题的回复文字均保持 `#2050D0`。`revresponse` 和 `revmeta` 内的图表注，包括名称、编号和说明文字，统一使用该蓝色；`changes` 内的正文和图表注均为黑色，图片本身保留原色。

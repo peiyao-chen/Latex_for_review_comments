@@ -19,16 +19,17 @@
 		\lipsum[1]
 		
 		\begin{lstlisting}[language=Python, caption={Algorithm},frame=single]
-			for i in range(1, N+1):
-			# Run
-			perform_operation(i)
+for i in range(1, N+1):
+    # Run
+    perform_operation(i)
 		\end{lstlisting}
 		
 		\lipsum[2]
 		
 		{\centering
 			\includegraphics[width=0.5\textwidth,keepaspectratio]{imgs/IU1.jpg}
-			\captionof{figure}{IU}
+			\changefigurecaption{7}{IU}\label{fig:quoted_iu}
+			\par
 		}
 		
 		\lipsum[3] The table is shown in Table \ref{table_one}.
@@ -36,7 +37,7 @@
 			\centering
 			\setlength\tabcolsep{10.pt}%调列距
 			\renewcommand{\arraystretch}{1.5}%调行距
-			\caption{The criteria for including methods.}
+			\changetablecaption{IV}{The criteria for including methods.}
 			\begin{tabular}{ll}
 				\toprule
 				\textbf{Type}& \textbf{Description}\\
@@ -59,7 +60,7 @@
 		\centering
 		\setlength\tabcolsep{10.pt}%调列距
 		\renewcommand{\arraystretch}{1.5}%调行距
-		\caption{\textcolor{lightblue}{The criteria for including methods.}}
+		\caption{The criteria for including methods.}
 		\textcolor{lightblue}{\begin{tabular}{ll}
 				\toprule
 				\textbf{Type}& \textbf{Description}\\
