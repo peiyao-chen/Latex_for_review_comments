@@ -2,8 +2,13 @@
 *.bcf
 *.blg
 *.bbl
+*.fls
+*.fdb_latexmk
 *.gz
+*.lof
 *.log
 *.out
+*.synctex.gz
 *.toc
+*.xdv
 *.xml

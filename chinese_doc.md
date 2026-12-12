@@ -1,4 +1,4 @@
-﻿[English](README.md) | 中文
+[English](README.md) | 中文
 
 # ReplyTeX：简洁版论文审稿回复模板
 
@@ -12,7 +12,8 @@
 - 使用两列无边框表格对齐稿件信息，长论文标题的续行与标题内容对齐。
 - 开头致信、作者回复和链接统一使用蓝色 `#2050D0`，`Response:` 顶格排版。
 - 回复章节标题采用 14 磅、加粗、小型大写及下划线样式，标题文字可以自由填写。
-- 正文使用 XITS，数学使用 XITS Unicode Math。XITS 没有等宽字体系列，因此代码使用 Latin Modern Mono。
+- 页首主标题 `Response Letter` 使用开源的 TeX Gyre Heros Bold，风格接近 Helvetica/Arial；如需更接近 Arial Black，也可以替换 `\\lettertitlefont` 的字体文件。
+- 支持三种字体预设：`termes`（默认）、`cm`（Computer Modern/Latin Modern）和 `xits`；每种预设会同时选择相应的 Unicode 数学字体。代码统一使用 Latin Modern Mono。
 - `changes` 内图表注采用 11 磅 IEEE 风格：图注左对齐，表注居中并使用小型大写。
 - 图表编号可以沿用修改稿中的任意编号，不影响自动编号计数器，并支持交叉引用。
 - 代码和 algorithmic 伪代码使用 11 磅等宽字体；移除示例代码多余的整体缩进，缩小伪代码的层级缩进。
@@ -27,7 +28,7 @@
 
 ## 编译方式
 
-使用 **XeLaTeX 或 LuaLaTeX**，并安装 XITS 与 Latin Modern Mono 字体；TeX Live 已包含这些字体。编译顺序为 LaTeX、Biber、两次 LaTeX，例如：
+使用 **XeLaTeX 或 LuaLaTeX**。默认 `font=termes` 使用 TeX Gyre Termes 及 TeX Gyre Termes Math；TeX Live 已包含这些字体，代码使用 Latin Modern Mono。编译顺序为 LaTeX、Biber、两次 LaTeX，例如：
 
 ```sh
 xelatex review_response.tex
@@ -97,3 +98,5 @@ See Fig.~\ref{fig:quoted} and Table~\ref{tab:quoted}.
 ```
 
 可选主题为 `green`（绿色）、`red`（红色）、`blue`（蓝色）、`purple`（紫色）和 `gray`（灰色）。各主题使用深色意见框标题与同色系浅色修改框边线，意见框正文保留浅灰底色。所有主题的回复文字均保持 `#2050D0`。`revresponse` 和 `revmeta` 内的图表注，包括名称、编号和说明文字，统一使用该蓝色；`changes` 内的正文和图表注均为黑色，图片本身保留原色。
+
+可通过 `\usepackage[font=cm]{reviewresponse}`（或 `font=xits`）选择字体。Termes 提供真正的粗体小型大写；Latin Modern 和 XITS 的粗体没有小型大写特性，因此标题使用粗体全大写。不再使用模拟加粗。

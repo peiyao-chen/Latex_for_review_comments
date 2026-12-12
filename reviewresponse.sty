@@ -1,25 +1,19 @@
-﻿\NeedsTeXFormat{LaTeX2e}
+% ----------------------------------------------------------------
+% Author: Karl-Ludwig Besser; updated by Liwenhan Xie.
+% Affiliation: Not specified in the original style.
+% Date: Original creation timestamp not recorded
+% LastEditTime: 2026-12-12 17:41:35
+% Description: Typeset reviewer comments, author responses, and manuscript changes.
+% ----------------------------------------------------------------
+
+\NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{reviewresponse}[2026/11/11 Review Response v2.1]
-% Original author: Karl-Ludwig Besser; updated by Liwenhan Xie.
 \RequirePackage{iftex}
 \ifPDFTeX
-  \PackageError{reviewresponse}{Use XeLaTeX or LuaLaTeX}{XITS and Unicode Math require a Unicode engine.}
+  \PackageError{reviewresponse}{Use XeLaTeX or LuaLaTeX}{The heading and title fonts require a Unicode engine.}
   \expandafter\endinput
 \fi
-\RequirePackage{fontspec}
 \RequirePackage{amsmath}
-\RequirePackage{unicode-math}
-\setmainfont{XITS}[Extension=.otf,UprightFont=*-Regular,
-  BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
-\setmathfont{XITSMath-Regular.otf}
-\setmathfont{XITSMath-Bold.otf}[version=bold]
-% XITS has no monospaced companion; use Latin Modern Mono for code.
-\setmonofont{lmmono10-regular.otf}[
-  BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf,
-  BoldItalicFont=lmmonolt10-boldoblique.otf]
-% XITS Regular has true small caps; XITS Bold does not. Preserve the
-% small-cap glyphs and add weight for response section headings.
-\newfontfamily\responseheadingfont{XITS-Regular.otf}[FakeBold=1.5]
 \RequirePackage{kvoptions}
 \RequirePackage[breakable,skins]{tcolorbox}
 \RequirePackage{xcolor}
@@ -31,13 +25,47 @@
 \DeclareStringOption{journal}
 \DeclareStringOption{manuscript}
 \DeclareStringOption[green]{theme}
+\DeclareStringOption[termes]{font}
 \ProcessKeyvalOptions*
+% ieee matches standard IEEEtran: Times text (ptm), traditional CM math.
+% Keep fontspec from replacing the legacy math alphabets in this mode.
+\def\reviewresponse@ieeefont{ieee}
+\ifx\reviewresponse@font\reviewresponse@ieeefont
+  \RequirePackage[no-math]{fontspec}
+\else
+  \RequirePackage{fontspec}
+  \RequirePackage{unicode-math}
+\fi
 \let\editorname\reviewresponse@editor
 \let\journal\reviewresponse@journal
 \let\manuscript\reviewresponse@manuscript
-\newcommand*{\thetitle}{\@title}
-\newcommand*{\theauthor}{\@author}
-\newcommand*{\thedate}{\@date}
+\newif\ifreviewresponse@truesmallcaps
+\def\reviewresponse@font@ieee{\RequirePackage[T1]{fontenc}%
+  \RequirePackage{times}%
+  \normalfont
+  \newcommand{\responseheadingfont}{\normalfont\bfseries}%
+  \reviewresponse@truesmallcapstrue}
+\def\reviewresponse@font@termes{\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]%
+  \setmathfont{texgyretermes-math.otf}%
+  \setmathfont{texgyretermes-math.otf}[version=bold]%
+  \newfontfamily\responseheadingfont{texgyretermes-bold.otf}%
+  \reviewresponse@truesmallcapstrue}
+\def\reviewresponse@font@cm{\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]%
+  \setmathfont{latinmodern-math.otf}%
+  \setmathfont{latinmodern-math.otf}[version=bold]%
+  \newfontfamily\responseheadingfont{lmroman10-bold.otf}%
+  \reviewresponse@truesmallcapsfalse}
+\def\reviewresponse@font@xits{\setmainfont{XITS}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]%
+  \setmathfont{XITSMath-Regular.otf}%
+  \setmathfont{XITSMath-Bold.otf}[version=bold]%
+  \newfontfamily\responseheadingfont{XITS-Bold.otf}%
+  \reviewresponse@truesmallcapsfalse}
+\@ifundefined{reviewresponse@font@\reviewresponse@font}{\PackageError{reviewresponse}{Unknown font `\reviewresponse@font'}{Choose cm, termes, xits, or ieee.}\def\reviewresponse@font{termes}}{}
+\csname reviewresponse@font@\reviewresponse@font\endcsname
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf,BoldItalicFont=lmmonolt10-boldoblique.otf]
+% TeX Gyre Heros is an open-source Helvetica/Arial-like sans family.
+% It is used only for the main letter title; body and math remain configurable above.
+\newfontfamily\lettertitlefont{texgyreheros-bold.otf}
 
 % Paired dark comment headers and pale manuscript-change borders.
 \newcommand{\reviewresponse@palette}[2]{%
@@ -45,11 +73,11 @@
   \definecolor{colorcommentframe}{HTML}{#1}%
   \definecolor{colorchangebg}{HTML}{#2}%
 }
-\@namedef{reviewresponse@theme@green}{\reviewresponse@palette{336633}{E5F9DE}}
-\@namedef{reviewresponse@theme@red}{\reviewresponse@palette{993333}{F9DEDE}}
-\@namedef{reviewresponse@theme@blue}{\reviewresponse@palette{285A8E}{DFEDFA}}
-\@namedef{reviewresponse@theme@purple}{\reviewresponse@palette{684080}{EFE3F7}}
-\@namedef{reviewresponse@theme@gray}{\reviewresponse@palette{505050}{E5E5E5}}
+\@namedef{reviewresponse@theme@green}{\reviewresponse@palette{336633}{D5EED0}}
+\@namedef{reviewresponse@theme@red}{\reviewresponse@palette{993333}{F3CCCC}}
+\@namedef{reviewresponse@theme@blue}{\reviewresponse@palette{285A8E}{CFE2F5}}
+\@namedef{reviewresponse@theme@purple}{\reviewresponse@palette{684080}{E5D4F0}}
+\@namedef{reviewresponse@theme@gray}{\reviewresponse@palette{505050}{D5D5D5}}
 \@ifundefined{reviewresponse@theme@\reviewresponse@theme}{%
   \PackageError{reviewresponse}{Unknown theme `\reviewresponse@theme'}%
     {Choose green, red, blue, purple, or gray.}%
@@ -57,8 +85,7 @@
 }{\csname reviewresponse@theme@\reviewresponse@theme\endcsname}
 \definecolor{colorcommentbg}{HTML}{EDEDED}
 \definecolor{colorchangetext}{HTML}{000000}
-\colorlet{colorchangeframe}{black!20}
-\definecolor{responseblue}{HTML}{2050D0}
+\definecolor{responseblue}{HTML}{2050E0}
 % Compatibility with existing response text using the old color name.
 \colorlet{lightblue}{responseblue}
 \DeclareCaptionFont{responsecaptioncolor}{\color{responseblue}}
@@ -67,18 +94,24 @@
   \captionsetup[table]{font+=responsecaptioncolor}%
 }
 
-\setlength{\parindent}{12pt}
-\setlength{\parskip}{.25em}
+\newlength{\responseparskip}
+\setlength{\responseparskip}{.65em plus .15em minus .1em}
+\newcommand{\reviewresponse@paragraphs}{%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{\responseparskip}%
+}
+\reviewresponse@paragraphs
 \setlength{\headheight}{15pt}
 \renewcommand{\baselinestretch}{1.0}
 \newcounter{reviewer@counter}
 \newcounter{reviewcomment@counter}[reviewer@counter]
+\newcounter{responsefigure}
 
 % The X column aligns continuation lines of long manuscript titles.
 \renewcommand*{\maketitle}{%
   \par\begingroup
-  \centering {\LARGE\bfseries Response Letter\par}
-  \vspace{.6em}
+  \centering {\lettertitlefont\LARGE Response Letter\par}
+  \vspace{1.2em}
   \color{responseblue}
   \renewcommand{\arraystretch}{1.2}
   \noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{1.5em}}X@{}}
@@ -90,8 +123,11 @@
 
 % Preserve section semantics for biblatex, without forced page breaks.
 \newcommand{\responseheading}[1]{%
-  \section*{\normalfont\responseheadingfont\fontsize{14}{16.8}\selectfont
-    \scshape\uline{#1}}%
+  \ifreviewresponse@truesmallcaps
+    \section*{\normalfont\responseheadingfont\fontsize{14}{16.8}\selectfont\scshape\uline{#1}}%
+  \else
+    \section*{\normalfont\responseheadingfont\fontsize{14}{16.8}\selectfont\uline{\MakeUppercase{#1}}}%
+  \fi
 }
 \newcommand{\editor}[1][Response to Editor]{\responseheading{#1}}
 \newcommand{\AssociateEditor}[1][Response to Associate Editor]{%
@@ -104,33 +140,35 @@
 \newenvironment{generalcomment}{%
   \begin{tcolorbox}[breakable,adjusted title={Summary Comment},
     fonttitle=\bfseries,enhanced jigsaw,colbacktitle=colorcommentframe,
-    arc=0pt,boxrule=0pt,colback=colorcommentbg]
+    arc=0pt,boxrule=0pt,colback=colorcommentbg,before upper={\reviewresponse@paragraphs}]
 }{\end{tcolorbox}}
 \newenvironment{revcommentToAssociateAuthor}[1][]{%
   \refstepcounter{reviewcomment@counter}%
   \begin{tcolorbox}[breakable,
     adjusted title={Comment \arabic{reviewcomment@counter} of Associate Editor},
     fonttitle=\bfseries,enhanced jigsaw,colbacktitle=colorcommentframe,
-    arc=0pt,boxrule=0pt,colback=colorcommentbg,#1]
+    arc=0pt,boxrule=0pt,colback=colorcommentbg,before upper={\reviewresponse@paragraphs},#1]
 }{\end{tcolorbox}}
 \newenvironment{revcomment}[1][]{%
   \refstepcounter{reviewcomment@counter}%
   \begin{tcolorbox}[breakable,
     adjusted title={Comment \arabic{reviewer@counter}.\arabic{reviewcomment@counter}},
     fonttitle=\bfseries,enhanced jigsaw,colbacktitle=colorcommentframe,
-    arc=0pt,boxrule=0pt,colback=colorcommentbg,#1]
+    arc=0pt,boxrule=0pt,colback=colorcommentbg,before upper={\reviewresponse@paragraphs},#1]
 }{\end{tcolorbox}}
 
 \newenvironment{revresponse}[1][Thank you for the comment.]{%
+  \reviewresponse@paragraphs
   \reviewresponse@bluecaptions
   \par\noindent\textbf{Response \arabic{reviewer@counter}.\arabic{reviewcomment@counter}:}%
   \par\color{responseblue}#1\par\noindent\ignorespaces
-}{\par\vspace{1em}}
+}{\par\addvspace{1em}}
 \newenvironment{revmeta}[1][Thank you for the comment.]{%
+  \reviewresponse@paragraphs
   \reviewresponse@bluecaptions
   \par\noindent\textbf{Response:}%
   \par\color{responseblue}#1\par\noindent\ignorespaces
-}{\par\vspace{1em}}
+}{\par\addvspace{1em}}
 
 % IEEE-like captions, scoped to quoted manuscript changes only.
 \DeclareCaptionLabelFormat{reviewresponsefigure}{Fig.~#2}
@@ -139,9 +177,9 @@
 \DeclareCaptionFont{changecaptioncolor}{\color{colorchangetext}}
 \newenvironment{changes}{%
   \begin{tcolorbox}[breakable,left skip=0pt,enhanced jigsaw,
-    colframe=colorchangebg,boxrule=.1em,leftrule=.8em,
+    colframe=colorchangebg,boxrule=.1em,leftrule=.6em,
     opacityback=0,arc=0pt,coltext=colorchangetext]
-  \setlength{\parindent}{2em}%
+  \reviewresponse@paragraphs
   \captionsetup[figure]{font={responsecaption,changecaptioncolor},labelfont=normalfont,
     textfont=normalfont,labelformat=reviewresponsefigure,labelsep=period,
     justification=raggedright,singlelinecheck=false}%
@@ -157,8 +195,10 @@
   \@ifundefined{phantomsection}{}{\phantomsection}%
   \def\@currentlabel{#1}%
   \begingroup
-    \captionsetup{type=figure}%
+    \vspace{.35em}%
+    \captionsetup{type=figure,aboveskip=.35em,belowskip=.25em}%
     \caption*{Fig.~#1.\enspace #2}%
+    \vspace{.25em}%
   \endgroup
 }
 \newcommand{\changetablecaption}[2]{%
@@ -167,6 +207,15 @@
   \begingroup
     \captionsetup{type=table}%
     \caption*{\textsc{Table~#1}\\\textsc{#2}}%
+  \endgroup
+}
+\newcommand{\responsefigurecaption}[1]{%
+  \refstepcounter{responsefigure}%
+  \begingroup
+    \color{responseblue}%
+    \captionsetup{font={responsecaption,responsecaptioncolor},labelfont={normalfont,responsecaptioncolor},textfont={normalfont,responsecaptioncolor}}%
+    \captionsetup{type=figure,aboveskip=.35em,belowskip=.25em}%
+    \caption*{Fig.~R\arabic{responsefigure}.\enspace #1}%
   \endgroup
 }
 \newcommand{\printpartbibliography}[1]{\begin{refsegment}\nocite{#1}\printbibliography[heading=none,segment=\therefsegment]\end{refsegment}}

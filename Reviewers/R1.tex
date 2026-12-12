@@ -27,14 +27,17 @@ for i in range(1, N+1):
 		\lipsum[2]
 		
 		{\centering
-			\includegraphics[width=0.5\textwidth,keepaspectratio]{imgs/IU1.jpg}
-			\changefigurecaption{7}{IU}\label{fig:quoted_iu}
+			% Placeholder for a manuscript figure; replace the box with
+			% \includegraphics when a real figure is available.
+			\fbox{\rule{0pt}{0.28\textwidth}\rule{0.55\textwidth}{0pt}}
+			\changefigurecaption{7}{Illustrative placeholder figure.}\label{fig:quoted_iu}
 			\par
 		}
 		
 		\lipsum[3] The table is shown in Table \ref{table_one}.
 		\begin{table}[H]
 			\centering
+			\small
 			\setlength\tabcolsep{10.pt}%调列距
 			\renewcommand{\arraystretch}{1.5}%调行距
 			\changetablecaption{IV}{The criteria for including methods.}

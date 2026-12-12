@@ -1,4 +1,4 @@
-﻿English | [中文](chinese_doc.md)
+English | [中文](chinese_doc.md)
 
 # ReplyTeX: A Simplified Response Letter Template
 
@@ -12,7 +12,8 @@ This fork keeps the comment boxes, response environments, manuscript-change exce
 - Align manuscript metadata in a borderless two-column table, including continuation lines of long titles.
 - Use `#2050D0` for the opening letter, author responses, and links; keep `Response:` flush left.
 - Style response headings at 14 pt with bold small capitals and an underline, while allowing arbitrary heading text.
-- Use XITS for body text and XITS Unicode Math for mathematics. XITS has no monospaced family, so code uses Latin Modern Mono.
+- Use the open-source TeX Gyre Heros Bold (Helvetica/Arial-like) for the main `Response Letter` title.
+- Support three font presets: `termes` (default), `cm` (Computer Modern/Latin Modern), and `xits`; each selects a matching Unicode math font. Code uses Latin Modern Mono.
 - Use 11 pt IEEE-like captions inside `changes`: left-aligned figure captions and centered table captions in small capitals.
 - Allow arbitrary manuscript figure/table numbers without changing automatic counters, with support for cross-references.
 - Set listings and algorithmic pseudocode to 11 pt monospaced text; remove the example listing's unnecessary leading indentation and use a compact algorithmic indent.
@@ -27,7 +28,7 @@ This fork keeps the comment boxes, response environments, manuscript-change exce
 
 ## Compile
 
-Use **XeLaTeX or LuaLaTeX**, with XITS and Latin Modern Mono installed. TeX Live includes these fonts. Run LaTeX, Biber, then LaTeX twice, for example:
+Use **XeLaTeX or LuaLaTeX**. The default `font=termes` uses TeX Gyre Termes and TeX Gyre Termes Math; TeX Live includes these files. Latin Modern Mono is used for code. Run LaTeX, Biber, then LaTeX twice, for example:
 
 ```sh
 xelatex review_response.tex
@@ -97,3 +98,5 @@ Choose a box theme in the package options (the default is `green`):
 ```
 
 Available themes: `green`, `red`, `blue`, `purple`, and `gray`. Each pairs a dark comment header with a pale manuscript-change border; comment bodies retain their light gray background. Response text stays `#2050D0` in every theme. Figure/table captions in `revresponse` and `revmeta` use the same blue for both the label/number and caption text. Inside `changes`, text and figure/table captions are black. Images retain their original colors.
+
+Select a font preset with `\usepackage[font=cm]{reviewresponse}` (or `font=xits`). Termes provides real bold small capitals for response headings; Latin Modern and XITS use bold uppercase. No simulated bold is used.
